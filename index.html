@@ -841,7 +841,12 @@ footer {
 
 </main>
 
-
+<iframe
+  name="meilleurBookingFrame"
+  id="meilleurBookingFrame"
+  style="display:none">
+</iframe>
+  
 <script>
 
 /************************************************************
@@ -910,6 +915,71 @@ const statusBox =
  ************************************************************/
 
 let pendingRequestId = '';
+
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx8SZRgG-IQHofytNanJobXdwgB-r9UqC653rV2-GfarW9dbPI8qLbNCEkg8TZEz5NDLA/exec';
+
+const bookingFrame = document.getElementById('meilleurBookingFrame');
+let bookingTimeout = null;
+
+window.addEventListener('message', function(event) {
+  if (event.source !== bookingFrame.contentWindow) return;
+
+  const response = event.data;
+
+  if (
+    !response ||
+    response.type !== 'MEILLEUR_BOOKING_RESULT' ||
+    response.requestId !== pendingRequestId
+  ) return;
+
+  clearTimeout(bookingTimeout);
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'ส่งข้อมูลจองคิว';
+
+  const result = response.result;
+
+  if (!result || result.success !== true || !result.bookingId) {
+    showError(result && result.message
+      ? result.message
+      : 'ไม่สามารถบันทึกข้อมูลได้');
+    return;
+  }
+
+  document.getElementById('bookingId').textContent = result.bookingId;
+  document.getElementById('successMessage').textContent = result.message;
+
+  form.style.display = 'none';
+  document.getElementById('successCard').style.display = 'block';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+function sendBookingToGoogle(data) {
+  const postForm = document.createElement('form');
+
+  postForm.method = 'POST';
+  postForm.action = SCRIPT_URL;
+  postForm.target = 'meilleurBookingFrame';
+  postForm.style.display = 'none';
+
+  const payload = document.createElement('input');
+  payload.type = 'hidden';
+  payload.name = 'payload';
+  payload.value = JSON.stringify(data);
+
+  postForm.appendChild(payload);
+  document.body.appendChild(postForm);
+  postForm.submit();
+  postForm.remove();
+
+  bookingTimeout = setTimeout(function() {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'ส่งข้อมูลจองคิว';
+
+    showError('หมดเวลารอการตอบกลับ กรุณาตรวจสอบ Google Sheets ก่อนส่งซ้ำ');
+  }, 45000);
+}
 
 function createRequestId() {
 
@@ -1365,102 +1435,11 @@ form.addEventListener('submit', function(event) {
   submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
 
 
-  // CHECK GOOGLE APPS SCRIPT
+const SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbx8SZRgG-IQHofytNanJobXdwgB-r9UqC653rV2-GfarW9dbPI8qLbNCEkg8TZEz5NDLA/exec';
 
-  if (
-    typeof google === 'undefined' ||
-    !google.script ||
-    !google.script.run
-  ) {
+sendBookingToGoogle(data);
 
-    submitBtn.disabled = false;
-
-    submitBtn.textContent = 'ส่งข้อมูลจองคิว';
-
-    showError(
-      'กรุณาเปิดเว็บไซต์ผ่าน Google Apps Script Web App URL (/exec)'
-    );
-
-    return;
-
-  }
-
-
-  // SEND DATA TO BACKEND
-
-  google.script.run
-
-    .withSuccessHandler(function(result) {
-
-      submitBtn.disabled = false;
-
-      submitBtn.textContent = 'ส่งข้อมูลจองคิว';
-
-
-      if (
-        !result ||
-        result.success !== true ||
-        !result.bookingId
-      ) {
-
-        showError(
-          result && result.message
-            ? result.message
-            : 'ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่'
-        );
-
-        return;
-
-      }
-
-
-      // SUCCESS
-
-      document.getElementById('bookingId')
-        .textContent = result.bookingId;
-
-      document.getElementById('successMessage')
-        .textContent = result.message;
-
-
-      form.style.display = 'none';
-
-      document.getElementById('successCard')
-        .style.display = 'block';
-
-
-      window.scrollTo({
-
-        top: 0,
-
-        behavior: 'smooth'
-
-      });
-
-
-    })
-
-
-    .withFailureHandler(function(error) {
-
-      submitBtn.disabled = false;
-
-      submitBtn.textContent = 'ส่งข้อมูลจองคิว';
-
-      showError(
-
-        error && error.message
-
-          ? error.message
-
-          : 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่'
-
-      );
-
-    })
-
-
-    .submitBooking(data);
 
 });
 
