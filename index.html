@@ -922,7 +922,6 @@ const bookingFrame = document.getElementById('meilleurBookingFrame');
 let bookingTimeout = null;
 
 window.addEventListener('message', function(event) {
-  if (event.source !== bookingFrame.contentWindow) return;
 
   const response = event.data;
 
