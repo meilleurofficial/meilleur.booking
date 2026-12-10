@@ -1,0 +1,1481 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root {
+  --bg:#080808;
+  --panel:#111;
+  --line:#303030;
+  --muted:#aaa;
+  --white:#f7f7f7;
+  --success:#b7f5c6;
+  --danger:#ffdede;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,"Noto Sans Thai",Tahoma,sans-serif;
+  line-height:1.6;
+}
+
+.wrap {
+  width:min(100% - 28px,760px);
+  margin:auto;
+  padding:30px 0 55px;
+}
+
+header {
+  text-align:center;
+  padding:12px 0 26px;
+}
+
+.logo {
+  display:block;
+  width:min(82%,430px);
+  height:auto;
+  max-height:115px;
+  object-fit:contain;
+  margin:0 auto 18px;
+}
+
+h1 {
+  font-size:clamp(23px,5vw,33px);
+  margin:8px 0 4px;
+}
+
+.sub {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.version {
+  display:inline-block;
+  border:1px solid #555;
+  border-radius:30px;
+  padding:3px 12px;
+  font-size:11px;
+  color:#ccc;
+  margin-top:8px;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:clamp(19px,5vw,32px);
+  margin-top:17px;
+}
+
+.section-title {
+  font-size:16px;
+  margin:0 0 18px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.grid,
+.car-info-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 15px;
+}
+
+.field {
+  margin-bottom:16px;
+  min-width:0;
+}
+
+.full-row {
+  grid-column:1 / -1;
+}
+
+label {
+  display:block;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+input,
+select,
+textarea {
+  width:100%;
+  border:1px solid #3b3b3b;
+  background:#090909;
+  color:#fff;
+  border-radius:9px;
+  padding:12px 13px;
+  font:inherit;
+  font-size:14px;
+  min-height:47px;
+}
+
+textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color:#eee;
+  outline:none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color:#777;
+}
+
+select:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.service,
+.bank {
+  border:1px solid #454545;
+  border-radius:11px;
+  padding:14px;
+  background:#0b0b0b;
+}
+
+.service strong {
+  display:block;
+  font-size:15px;
+}
+
+.service span {
+  color:#aaa;
+  font-size:12px;
+}
+
+.deposit {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:16px;
+  border:1px solid #454545;
+  border-radius:11px;
+  background:#0b0b0b;
+}
+
+.deposit b {
+  font-size:24px;
+}
+
+.deposit small {
+  display:block;
+  color:#aaa;
+  font-size:12px;
+}
+
+.bank {
+  margin-top:13px;
+  font-size:13px;
+}
+
+.bank-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:5px 0;
+}
+
+.bank-row span {
+  color:#aaa;
+}
+
+.bank-row strong {
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+
+.copy {
+  border:1px solid #555;
+  background:transparent;
+  color:#fff;
+  border-radius:7px;
+  padding:6px 10px;
+  cursor:pointer;
+}
+
+.terms {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin-top:18px;
+  font-size:12px;
+}
+
+.terms input {
+  width:17px;
+  height:17px;
+  min-height:17px;
+  margin:3px 0 0;
+  flex:0 0 auto;
+}
+
+.notice {
+  font-size:12px;
+  color:#aaa;
+  line-height:1.8;
+}
+
+.primary {
+  width:100%;
+  margin-top:22px;
+  border:0;
+  border-radius:9px;
+  background:#f4f4f4;
+  color:#080808;
+  font-size:15px;
+  font-weight:700;
+  padding:15px;
+  cursor:pointer;
+}
+
+.primary:disabled {
+  opacity:.55;
+  cursor:wait;
+}
+
+.status {
+  display:none;
+  margin-top:15px;
+  padding:12px;
+  border-radius:9px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.status.error {
+  display:block;
+  background:#2a1111;
+  border:1px solid #6b2929;
+  color:var(--danger);
+}
+
+.status.success {
+  display:block;
+  background:#102516;
+  border:1px solid #285d35;
+  color:var(--success);
+}
+
+.success-card {
+  display:none;
+  text-align:center;
+}
+
+.booking-id {
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:1px;
+  padding:12px;
+  margin:12px 0;
+  background:#080808;
+  border:1px dashed #777;
+  border-radius:9px;
+  overflow-wrap:anywhere;
+}
+
+.line {
+  display:inline-block;
+  background:#fff;
+  color:#080808;
+  text-decoration:none;
+  padding:12px 22px;
+  border-radius:8px;
+  font-weight:700;
+  margin-top:12px;
+}
+
+.help-text {
+  color:#999;
+  font-size:11px;
+  margin-top:5px;
+}
+
+footer {
+  text-align:center;
+  color:#777;
+  font-size:11px;
+  margin-top:26px;
+}
+
+@media(max-width:560px) {
+
+  .grid,
+  .car-info-grid {
+    grid-template-columns:1fr;
+  }
+
+  .full-row {
+    grid-column:auto;
+  }
+
+  .wrap {
+    width:min(100% - 22px,760px);
+    padding-top:20px;
+  }
+
+  .panel {
+    border-radius:13px;
+  }
+
+  .booking-id {
+    font-size:19px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<header>
+
+  <img
+    class="logo"
+    src="https://lh3.googleusercontent.com/d/1C6QhLO82Sxke-vwMzwhIj4e5ItLY1d4o"
+    alt="MEILLEUR"
+    onerror="this.style.display='none'">
+
+  <h1>จองคิวติดตั้ง MEILLEUR</h1>
+
+  <p class="sub">
+    กรอกข้อมูลเพื่อแจ้งความประสงค์จองคิว
+    แล้วนัดหมายผ่าน LINE OA
+  </p>
+
+</header>
+
+
+<form id="bookingForm" novalidate>
+
+
+<!-- ===================================
+     01 CUSTOMER INFORMATION
+=================================== -->
+
+<section class="panel">
+
+<h2 class="section-title">
+01 — ข้อมูลลูกค้า
+</h2>
+
+<div class="grid">
+
+  <div class="field">
+    <label for="name">ชื่อ–นามสกุล *</label>
+    <input
+      id="name"
+      required
+      maxlength="100"
+      autocomplete="name"
+      placeholder="ชื่อ–นามสกุล">
+  </div>
+
+
+  <div class="field">
+    <label for="phone">เบอร์โทรศัพท์ *</label>
+    <input
+      id="phone"
+      type="tel"
+      inputmode="tel"
+      required
+      maxlength="20"
+      autocomplete="tel"
+      placeholder="08X-XXX-XXXX">
+  </div>
+
+
+  <div class="field full-row">
+    <label for="address">ที่อยู่ *</label>
+    <input
+      id="address"
+      required
+      maxlength="300"
+      autocomplete="street-address"
+      placeholder="บ้านเลขที่ ซอย ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด รหัสไปรษณีย์">
+  </div>
+
+
+  <div class="field">
+    <label for="email">อีเมล *</label>
+    <input
+      id="email"
+      type="email"
+      required
+      maxlength="100"
+      autocomplete="email"
+      placeholder="example@email.com">
+  </div>
+
+
+  <div class="field">
+    <label for="lineId">LINE ID *</label>
+    <input
+      id="lineId"
+      required
+      maxlength="50"
+      placeholder="ระบุ LINE ID">
+  </div>
+
+
+  <div class="field full-row">
+    <label for="source">
+      รู้จัก MEILLEUR จากช่องทางใด *
+    </label>
+
+    <select id="source" required>
+
+      <option value="">-- เลือกช่องทาง --</option>
+
+      <option value="Facebook">Facebook</option>
+
+      <option value="Instagram">Instagram</option>
+
+      <option value="TikTok">TikTok</option>
+
+      <option value="X">X</option>
+
+      <option value="YouTube">YouTube</option>
+
+      <option value="Lemon8">Lemon8</option>
+
+      <option value="Google Search">Google Search</option>
+
+      <option value="เพื่อน/คนรู้จักแนะนำ">
+        เพื่อน/คนรู้จักแนะนำ
+      </option>
+
+      <option value="กลุ่มผู้ใช้รถ Geely EX2">
+        กลุ่มผู้ใช้รถ Geely EX2
+      </option>
+
+      <option value="หน้าร้าน">หน้าร้าน</option>
+
+      <option value="อื่น ๆ">อื่น ๆ</option>
+
+    </select>
+  </div>
+
+</div>
+</section>
+
+
+<!-- ===================================
+     02 CAR INFORMATION
+=================================== -->
+
+<section class="panel">
+
+<h2 class="section-title">
+02 — ข้อมูลรถยนต์
+</h2>
+
+<div class="car-info-grid">
+
+
+  <div class="field">
+
+    <label for="brand">ยี่ห้อรถ *</label>
+
+    <select id="brand" required>
+
+      <option value="">-- เลือกยี่ห้อรถ --</option>
+
+      <option value="Geely">Geely</option>
+
+    </select>
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="model">รุ่นรถ *</label>
+
+    <select id="model" required disabled>
+
+      <option value="">
+        -- กรุณาเลือกยี่ห้อรถก่อน --
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <div
+    class="field"
+    id="customModelField"
+    style="display:none">
+
+    <label for="customModel">
+      ระบุรุ่นรถ *
+    </label>
+
+    <input
+      id="customModel"
+      maxlength="100"
+      placeholder="กรอกรุ่นรถ">
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="color">สีรถ *</label>
+
+    <select id="color" required disabled>
+
+      <option value="">
+        -- กรุณาเลือกรุ่นรถก่อน --
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <div
+    class="field"
+    id="customColorField"
+    style="display:none">
+
+    <label for="customColor">
+      ระบุสีรถ *
+    </label>
+
+    <input
+      id="customColor"
+      maxlength="50"
+      placeholder="กรอกชื่อสีรถ">
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="plate">ทะเบียนรถ *</label>
+
+    <input
+      id="plate"
+      required
+      maxlength="30"
+      placeholder="ระบุทะเบียนรถ">
+
+  </div>
+
+</div>
+
+</section>
+
+
+<!-- ===================================
+     03 SERVICE
+=================================== -->
+
+<section class="panel">
+
+<h2 class="section-title">
+03 — รายละเอียดการติดตั้ง
+</h2>
+
+<div class="field">
+
+  <label for="service">
+    บริการที่เลือก *
+  </label>
+
+  <select id="service" required>
+
+    <option value="">
+      -- เลือกบริการที่ต้องการ --
+    </option>
+
+    <option value="ติดตั้งโช้คฝากระโปรงท้ายไฟฟ้า">
+      ติดตั้งโช้คฝากระโปรงท้ายไฟฟ้า
+    </option>
+
+    <option value="ติดตั้งโช้คฝากระโปรงท้ายไฟฟ้า + Kick Sensor">
+      ติดตั้งโช้คฝากระโปรงท้ายไฟฟ้า + Kick Sensor
+    </option>
+
+    <option value="ติดตั้งกระจกมองข้างพับไฟฟ้า">
+      ติดตั้งกระจกมองข้างพับไฟฟ้า
+    </option>
+
+    <option value="ติดตั้งโช้คฝากระโปรงท้ายไฟฟ้า + Kick Sensor และ ติดตั้งกระจกมองข้างพับไฟฟ้า">
+      ติดตั้งโช้คฝากระโปรงท้ายไฟฟ้า + Kick Sensor และ ติดตั้งกระจกมองข้างพับไฟฟ้า
+    </option>
+
+  </select>
+
+</div>
+
+
+<div class="service">
+
+  <strong>
+    นัดหมายวันและเวลาผ่าน LINE OA
+  </strong>
+
+  <span>
+    แอดมิน MEILLEUR จะติดต่อเพื่อตกลงวันและเวลาติดตั้ง
+  </span>
+
+</div>
+
+
+<div class="field" style="margin-top:16px">
+
+  <label for="note">
+    หมายเหตุเพิ่มเติม
+  </label>
+
+  <textarea
+    id="note"
+    maxlength="1000"
+    placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)">
+  </textarea>
+
+</div>
+
+</section>
+
+
+<!-- ===================================
+     04 DEPOSIT
+=================================== -->
+
+<section class="panel">
+
+<h2 class="section-title">
+04 — ข้อมูลการชำระมัดจำ
+</h2>
+
+
+<div class="deposit">
+
+  <div>
+
+    <small>
+      ยอดมัดจำเพื่อดำเนินการจองคิว
+    </small>
+
+    <b>1,000 บาท</b>
+
+  </div>
+
+  <span>DEPOSIT</span>
+
+</div>
+
+
+<div class="bank">
+
+  <div class="bank-row">
+
+    <span>ธนาคาร</span>
+
+    <strong>
+      ทีเอ็มบีธนชาต (ttb)
+    </strong>
+
+  </div>
+
+
+  <div class="bank-row">
+
+    <span>เลขที่บัญชี</span>
+
+    <strong>
+      124-2-35022-9
+    </strong>
+
+  </div>
+
+
+  <div class="bank-row">
+
+    <span>ชื่อบัญชี</span>
+
+    <strong>
+      นุตประวีณ์ ยิ่งสิทธิศักดิ์คง
+    </strong>
+
+  </div>
+
+
+  <div style="text-align:right;margin-top:8px">
+
+    <button
+      class="copy"
+      type="button"
+      id="copyAccount">
+
+      คัดลอกเลขบัญชี
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<p class="notice">
+
+  หลังส่งแบบฟอร์ม กรุณาโอนมัดจำและส่งสลิปผ่าน LINE OA
+  แอดมินจะตรวจสอบยอดเงินจริงก่อนยืนยันการจอง
+
+</p>
+
+
+<label class="terms">
+
+  <input
+    type="checkbox"
+    id="agree"
+    required>
+
+  <span>
+
+    ข้าพเจ้ายอมรับเงื่อนไขว่าเงินมัดจำ 1,000 บาท
+    ไม่สามารถคืนได้ทุกกรณี และเข้าใจว่าวัน–เวลาติดตั้ง
+    ต้องตกลงกับแอดมินผ่าน LINE OA ก่อน
+
+  </span>
+
+</label>
+
+
+<button
+  class="primary"
+  id="submitBtn"
+  type="submit">
+
+  ส่งข้อมูลจองคิว
+
+</button>
+
+
+<div
+  id="status"
+  class="status"
+  role="status"
+  aria-live="polite">
+</div>
+
+</section>
+
+</form>
+
+
+<!-- ===================================
+     SUCCESS
+=================================== -->
+
+<section
+  class="panel success-card"
+  id="successCard">
+
+  <h2>ส่งข้อมูลเรียบร้อยแล้ว</h2>
+
+  <p class="sub">
+    หมายเลขการจองของคุณ
+  </p>
+
+  <div
+    class="booking-id"
+    id="bookingId">
+  </div>
+
+  <p
+    class="notice"
+    id="successMessage">
+
+    ระบบบันทึกข้อมูลการจองเรียบร้อยแล้ว
+
+  </p>
+
+  <p class="notice">
+
+    กรุณาแจ้งหมายเลขการจอง ส่งสลิปมัดจำ
+    และตกลงวัน–เวลาติดตั้งกับแอดมิน
+
+  </p>
+
+  <a
+    class="line"
+    href="https://line.me/R/ti/p/@meilleur"
+    target="_blank"
+    rel="noopener">
+
+    ติดต่อ MEILLEUR ผ่าน LINE OA
+
+  </a>
+
+</section>
+
+
+<footer>
+© MEILLEUR
+</footer>
+
+</main>
+
+
+<script>
+
+/************************************************************
+ * 1. CONFIGURATION
+ ************************************************************/
+
+const EX2_MODELS = [
+  'Geely EX2 Pro',
+  'Geely EX2 Max'
+];
+
+const GEELY_MODELS = [
+  'Geely EX2 Pro',
+  'Geely EX2 Max',
+  'Geely EX5'
+];
+
+const EX2_COLORS = [
+  'Moon White',
+  'Star Silver',
+  'Comet Gray',
+  'Aurora Green',
+  'Nebula Beige',
+  'Porcelain Pink'
+];
+
+
+/************************************************************
+ * 2. ELEMENTS
+ ************************************************************/
+
+const form =
+  document.getElementById('bookingForm');
+
+const brandEl =
+  document.getElementById('brand');
+
+const modelEl =
+  document.getElementById('model');
+
+const colorEl =
+  document.getElementById('color');
+
+const customModelField =
+  document.getElementById('customModelField');
+
+const customColorField =
+  document.getElementById('customColorField');
+
+const customModelEl =
+  document.getElementById('customModel');
+
+const customColorEl =
+  document.getElementById('customColor');
+
+const submitBtn =
+  document.getElementById('submitBtn');
+
+const statusBox =
+  document.getElementById('status');
+
+
+/************************************************************
+ * 3. REQUEST ID
+ * ใช้ ID เดิมระหว่างการส่งซ้ำหลังเกิดข้อผิดพลาด
+ ************************************************************/
+
+let pendingRequestId = '';
+
+function createRequestId() {
+
+  return 'ML-' +
+    Date.now() +
+    '-' +
+    Math.random().toString(36).substring(2, 12);
+
+}
+
+
+/************************************************************
+ * 4. RESET MODEL AND COLOR
+ ************************************************************/
+
+function resetModel() {
+
+  modelEl.innerHTML =
+    '<option value="">-- เลือกรุ่นรถ --</option>';
+
+  modelEl.disabled = true;
+
+  customModelField.style.display = 'none';
+
+  customModelEl.required = false;
+
+  customModelEl.value = '';
+
+  resetColor();
+
+}
+
+
+function resetColor() {
+
+  colorEl.innerHTML =
+    '<option value="">-- กรุณาเลือกรุ่นรถก่อน --</option>';
+
+  colorEl.disabled = true;
+
+  colorEl.required = false;
+
+  customColorField.style.display = 'none';
+
+  customColorEl.required = false;
+
+  customColorEl.value = '';
+
+}
+
+
+/************************************************************
+ * 5. BRAND -> MODEL
+ ************************************************************/
+
+brandEl.addEventListener('change', function() {
+
+  const brand = brandEl.value;
+
+  resetModel();
+
+  if (!brand) return;
+
+
+  if (brand === 'Geely') {
+
+    GEELY_MODELS.forEach(function(model) {
+
+      const option =
+        document.createElement('option');
+
+      option.value = model;
+
+      option.textContent = model;
+
+      modelEl.appendChild(option);
+
+    });
+
+  } else {
+
+    const option =
+      document.createElement('option');
+
+    option.value = 'อื่น ๆ';
+
+    option.textContent = 'ระบุรุ่นรถเอง';
+
+    modelEl.appendChild(option);
+
+  }
+
+  modelEl.disabled = false;
+
+});
+
+
+/************************************************************
+ * 6. MODEL -> COLOR
+ ************************************************************/
+
+modelEl.addEventListener('change', function() {
+
+  const brand = brandEl.value;
+
+  const model = modelEl.value;
+
+  resetColor();
+
+
+  if (!model) return;
+
+
+  // GEELY EX2 PRO / MAX
+
+  if (
+    brand === 'Geely' &&
+    EX2_MODELS.includes(model)
+  ) {
+
+    colorEl.innerHTML =
+      '<option value="">-- เลือกสีรถ --</option>';
+
+    EX2_COLORS.forEach(function(color) {
+
+      const option =
+        document.createElement('option');
+
+      option.value = color;
+
+      option.textContent = color;
+
+      colorEl.appendChild(option);
+
+    });
+
+    colorEl.disabled = false;
+
+    colorEl.required = true;
+
+    return;
+
+  }
+
+
+  // GEELY EX5
+
+  if (
+    brand === 'Geely' &&
+    model === 'Geely EX5'
+  ) {
+
+    showCustomColor();
+
+    return;
+
+  }
+
+});
+
+
+/************************************************************
+ * 7. CUSTOM COLOR
+ ************************************************************/
+
+function showCustomColor() {
+
+  colorEl.innerHTML =
+    '<option value="ระบุสีเอง">ระบุสีเอง</option>';
+
+  colorEl.value = 'ระบุสีเอง';
+
+  colorEl.disabled = false;
+
+  colorEl.required = false;
+
+  customColorField.style.display = 'block';
+
+  customColorEl.required = true;
+
+}
+
+
+/************************************************************
+ * 8. COPY BANK ACCOUNT
+ ************************************************************/
+
+document
+  .getElementById('copyAccount')
+  .addEventListener('click', async function() {
+
+    try {
+
+      await navigator.clipboard.writeText(
+        '1242350229'
+      );
+
+      this.textContent = 'คัดลอกแล้ว';
+
+    } catch(error) {
+
+      window.prompt(
+        'คัดลอกเลขบัญชี',
+        '124-2-35022-9'
+      );
+
+    }
+
+  });
+
+
+/************************************************************
+ * 9. DISPLAY STATUS
+ ************************************************************/
+
+function showError(message) {
+
+  statusBox.className = 'status error';
+
+  statusBox.textContent = message;
+
+}
+
+function showSuccessStatus(message) {
+
+  statusBox.className = 'status success';
+
+  statusBox.textContent = message;
+
+}
+
+
+/************************************************************
+ * 10. PREPARE FINAL MODEL AND COLOR
+ ************************************************************/
+
+function getFinalCarData() {
+
+  const brand = brandEl.value;
+
+  const selectedModel = modelEl.value;
+
+  let finalModel = selectedModel;
+
+  let finalColor = '';
+
+
+  if (selectedModel === 'อื่น ๆ') {
+
+    finalModel = customModelEl.value.trim();
+
+  }
+
+
+  if (
+    brand === 'Geely' &&
+    EX2_MODELS.includes(selectedModel)
+  ) {
+
+    finalColor = colorEl.value;
+
+  } else {
+
+    finalColor = customColorEl.value.trim();
+
+  }
+
+
+  return {
+
+    brand: brand,
+
+    model: finalModel,
+
+    color: finalColor
+
+  };
+
+}
+
+
+/************************************************************
+ * 11. BUILD BOOKING DATA
+ ************************************************************/
+
+function buildBookingData() {
+
+  const car = getFinalCarData();
+
+  return {
+
+    requestId: pendingRequestId,
+
+    name:
+      document.getElementById('name')
+        .value.trim(),
+
+    phone:
+      document.getElementById('phone')
+        .value.trim()
+        .replace(/\D/g, ''),
+
+    lineId:
+      document.getElementById('lineId')
+        .value.trim(),
+
+    address:
+      document.getElementById('address')
+        .value.trim(),
+
+    email:
+      document.getElementById('email')
+        .value.trim(),
+
+    brand: car.brand,
+
+    model: car.model,
+
+    color: car.color,
+
+    plate:
+      document.getElementById('plate')
+        .value.trim(),
+
+    service:
+      document.getElementById('service')
+        .value,
+
+    source:
+      document.getElementById('source')
+        .value,
+
+    note:
+      document.getElementById('note')
+        .value.trim()
+
+  };
+
+}
+
+
+/************************************************************
+ * 12. SUBMIT FORM
+ ************************************************************/
+
+form.addEventListener('submit', function(event) {
+
+  event.preventDefault();
+
+  statusBox.className = 'status';
+
+  statusBox.textContent = '';
+
+
+  // HTML VALIDATION
+
+  if (!form.reportValidity()) return;
+
+
+  // TERMS
+
+  if (!document.getElementById('agree').checked) {
+
+    showError('กรุณายอมรับเงื่อนไขการจอง');
+
+    return;
+
+  }
+
+
+  // PHONE
+
+  const phone = document
+    .getElementById('phone')
+    .value.trim()
+    .replace(/\D/g, '');
+
+  if (!/^0[0-9]{8,9}$/.test(phone)) {
+
+    showError('กรุณาตรวจสอบเบอร์โทรศัพท์');
+
+    return;
+
+  }
+
+
+  // CAR DATA
+
+  const car = getFinalCarData();
+
+  if (!car.brand || !car.model) {
+
+    showError('กรุณาเลือกยี่ห้อและรุ่นรถ');
+
+    return;
+
+  }
+
+  if (!car.color) {
+
+    showError('กรุณาระบุสีรถ');
+
+    return;
+
+  }
+
+
+  // GEELY VALIDATION
+
+  if (
+    car.brand === 'Geely' &&
+    !GEELY_MODELS.includes(car.model)
+  ) {
+
+    showError('กรุณาเลือกรุ่น Geely ให้ถูกต้อง');
+
+    return;
+
+  }
+
+
+  if (
+    car.brand === 'Geely' &&
+    EX2_MODELS.includes(car.model) &&
+    !EX2_COLORS.includes(car.color)
+  ) {
+
+    showError('กรุณาเลือกสี Geely EX2 ให้ถูกต้อง');
+
+    return;
+
+  }
+
+
+  // REQUEST ID
+
+  if (!pendingRequestId) {
+
+    pendingRequestId = createRequestId();
+
+  }
+
+
+  // BOOKING DATA
+
+  const data = buildBookingData();
+
+
+  // PREVENT MULTIPLE CLICKS
+
+  submitBtn.disabled = true;
+
+  submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
+
+
+  // CHECK GOOGLE APPS SCRIPT
+
+  if (
+    typeof google === 'undefined' ||
+    !google.script ||
+    !google.script.run
+  ) {
+
+    submitBtn.disabled = false;
+
+    submitBtn.textContent = 'ส่งข้อมูลจองคิว';
+
+    showError(
+      'กรุณาเปิดเว็บไซต์ผ่าน Google Apps Script Web App URL (/exec)'
+    );
+
+    return;
+
+  }
+
+
+  // SEND DATA TO BACKEND
+
+  google.script.run
+
+    .withSuccessHandler(function(result) {
+
+      submitBtn.disabled = false;
+
+      submitBtn.textContent = 'ส่งข้อมูลจองคิว';
+
+
+      if (
+        !result ||
+        result.success !== true ||
+        !result.bookingId
+      ) {
+
+        showError(
+          result && result.message
+            ? result.message
+            : 'ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่'
+        );
+
+        return;
+
+      }
+
+
+      // SUCCESS
+
+      document.getElementById('bookingId')
+        .textContent = result.bookingId;
+
+      document.getElementById('successMessage')
+        .textContent = result.message;
+
+
+      form.style.display = 'none';
+
+      document.getElementById('successCard')
+        .style.display = 'block';
+
+
+      window.scrollTo({
+
+        top: 0,
+
+        behavior: 'smooth'
+
+      });
+
+
+    })
+
+
+    .withFailureHandler(function(error) {
+
+      submitBtn.disabled = false;
+
+      submitBtn.textContent = 'ส่งข้อมูลจองคิว';
+
+      showError(
+
+        error && error.message
+
+          ? error.message
+
+          : 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่'
+
+      );
+
+    })
+
+
+    .submitBooking(data);
+
+});
+
+
+/************************************************************
+ * 13. STARTUP
+ ************************************************************/
+
+resetModel();
+
+console.log(
+  'MEILLEUR'
+);
+
+</script>
+
+</body>
+</html>
